@@ -1,0 +1,555 @@
+:root {
+    --primary-red: #d32f2f;
+    --dark-red: #b71c1c;
+    --light-red: #ffebee;
+    --accent-red: #ff5252;
+    --soft-white: #ffffff;
+    --glass-bg: rgba(255, 255, 255, 0.9);
+    --text-dark: #212121;
+    --text-gray: #757575;
+    --success-green: #4caf50;
+    --warning-orange: #ff9800;
+    --shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #ffffff 0%, #ffebee 40%, #ffcdd2 70%, #ef9a9a 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+/* ========================================
+   HEADER
+======================================== */
+header {
+    text-align: center;
+    padding: 40px 20px 30px;
+    color: var(--primary-red);
+    animation: fadeInDown 0.6s ease;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.logo i {
+    font-size: 3rem;
+    color: var(--primary-red);
+    filter: drop-shadow(0 0 10px rgba(211, 47, 47, 0.3));
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.logo h1 {
+    font-size: 2.5rem;
+    letter-spacing: 3px;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--primary-red), var(--dark-red));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+header p {
+    font-size: 1.1rem;
+    color: var(--text-gray);
+    font-weight: 500;
+}
+
+/* ========================================
+   CONTAINER
+======================================== */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+    padding-bottom: 50px;
+    animation: fadeInUp 0.8s ease;
+}
+
+/* ========================================
+   GLASS CARDS
+======================================== */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(211, 47, 47, 0.15);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px;
+    color: var(--dark-red);
+    border-bottom: 2px solid #ffcdd2;
+    padding-bottom: 12px;
+}
+
+.card-header i {
+    font-size: 1.5rem;
+}
+
+.card-header h2 {
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+/* ========================================
+   FORMS
+======================================== */
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid #ef9a9a;
+    border-radius: 12px;
+    outline: none;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+    border-color: var(--primary-red);
+    box-shadow: 0 0 0 4px rgba(211, 47, 47, 0.1);
+    transform: translateY(-2px);
+}
+
+.input-group select {
+    cursor: pointer;
+    color: var(--text-gray);
+}
+
+.input-group select:valid {
+    color: var(--text-dark);
+}
+
+/* ========================================
+   BUTTONS
+======================================== */
+.btn-primary {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, var(--primary-red), var(--dark-red));
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(211, 47, 47, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s;
+}
+
+.btn-primary:hover::before {
+    left: 100%;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(211, 47, 47, 0.4);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-secondary {
+    padding: 10px 20px;
+    background: white;
+    color: var(--primary-red);
+    border: 2px solid var(--primary-red);
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    margin-top: 15px;
+}
+
+.btn-secondary:hover {
+    background: var(--primary-red);
+    color: white;
+}
+
+/* ========================================
+   DONOR DISPLAY
+======================================== */
+.donor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    max-height: 500px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+/* Custom scrollbar */
+.donor-grid::-webkit-scrollbar {
+    width: 8px;
+}
+
+.donor-grid::-webkit-scrollbar-track {
+    background: #ffebee;
+    border-radius: 10px;
+}
+
+.donor-grid::-webkit-scrollbar-thumb {
+    background: var(--primary-red);
+    border-radius: 10px;
+}
+
+.donor-grid::-webkit-scrollbar-thumb:hover {
+    background: var(--dark-red);
+}
+
+/* Donor Card */
+.donor-card {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.donor-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(211, 47, 47, 0.15);
+    border-color: var(--accent-red);
+}
+
+.donor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.blood-badge {
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: white;
+}
+
+.blood-Apos, .blood-Aneg { background: linear-gradient(135deg, #e53935, #c62828); }
+.blood-Bpos, .blood-Bneg { background: linear-gradient(135deg, #1e88e5, #1565c0); }
+.blood-ABpos, .blood-ABneg { background: linear-gradient(135deg, #43a047, #2e7d32); }
+.blood-Opos, .blood-Oneg { background: linear-gradient(135deg, #fb8c00, #ef6c00); }
+
+.donor-status {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.donor-status.available {
+    color: var(--success-green);
+}
+
+.donor-status.unavailable {
+    color: var(--text-gray);
+}
+
+.donor-name {
+    font-size: 1.2rem;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.donor-info {
+    margin: 15px 0;
+    color: var(--text-gray);
+    font-size: 0.95rem;
+}
+
+.donor-info p {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.donor-info i {
+    color: var(--primary-red);
+    width: 20px;
+}
+
+.eligible {
+    color: var(--success-green);
+    font-weight: 600;
+}
+
+.not-eligible {
+    color: var(--warning-orange);
+    font-weight: 600;
+}
+
+.btn-contact {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, var(--accent-red), var(--primary-red));
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    margin-top: 15px;
+}
+
+.btn-contact:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(255, 82, 82, 0.4);
+}
+
+/* ========================================
+   STATES (Loading, Empty, Error)
+======================================== */
+.loader,
+.empty-state,
+.error-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-gray);
+}
+
+.loader {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--primary-red);
+}
+
+.loader::after {
+    content: '...';
+    animation: dots 1.5s steps(4, end) infinite;
+}
+
+@keyframes dots {
+    0%, 20% { content: ''; }
+    40% { content: '.'; }
+    60% { content: '..'; }
+    80%, 100% { content: '...'; }
+}
+
+.empty-state i,
+.error-state i {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    display: block;
+    opacity: 0.4;
+}
+
+.empty-state p,
+.error-state p {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+
+/* ========================================
+   NOTIFICATIONS
+======================================== */
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 16px 24px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    z-index: 1000;
+    animation: slideIn 0.3s ease;
+    max-width: 400px;
+}
+
+.notification button {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: inherit;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+}
+
+.notification button:hover {
+    opacity: 1;
+}
+
+.notification-success {
+    background: linear-gradient(135deg, #4caf50, #388e3c);
+    color: white;
+}
+
+.notification-error {
+    background: linear-gradient(135deg, #f44336, #d32f2f);
+    color: white;
+}
+
+.notification-info {
+    background: linear-gradient(135deg, #2196f3, #1976d2);
+    color: white;
+}
+
+/* ========================================
+   ANIMATIONS
+======================================== */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+@media (max-width: 768px) {
+    .logo h1 {
+        font-size: 2rem;
+    }
+    
+    .container {
+        grid-template-columns: 1fr;
+        width: 95%;
+        gap: 20px;
+    }
+    
+    .donor-grid {
+        grid-template-columns: 1fr;
+        max-height: 400px;
+    }
+    
+    .notification {
+        right: 10px;
+        left: 10px;
+        max-width: calc(100% - 20px);
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        padding: 30px 15px 20px;
+    }
+    
+    .logo {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .logo i {
+        font-size: 2.5rem;
+    }
+    
+    .logo h1 {
+        font-size: 1.8rem;
+    }
+    
+    .glass-card {
+        padding: 20px;
+    }
+}
+
+/* ========================================
+   PRINT STYLES
+======================================== */
+@media print {
+    body {
+        background: white;
+    }
+    
+    .btn-primary,
+    .btn-contact,
+    .notification {
+        display: none;
+    }
+}

@@ -1,0 +1,119 @@
+:root {
+    --primary-red: #d32f2f;
+    --dark-red: #b71c1c;
+    --soft-white: #ffffff;
+    --glass-bg: rgba(255, 255, 255, 0.9);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    /* Red and White Gradient Shade */
+    background: radial-gradient(circle at top, #ffffff 0%, #ffebee 40%, #ffcdd2 70%, #ef9a9a 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+header {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--primary-red);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.logo i {
+    font-size: 3rem;
+    color: var(--primary-red);
+    filter: drop-shadow(0 0 10px rgba(211, 47, 47, 0.3));
+}
+
+.logo h1 {
+    font-size: 2.5rem;
+    letter-spacing: 2px;
+    font-weight: 800;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+    padding-bottom: 50px;
+}
+
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    transition: transform 0.3s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 25px;
+    color: var(--dark-red);
+    border-bottom: 2px solid #ffcdd2;
+    padding-bottom: 10px;
+}
+
+.input-group input, .input-group select {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 15px;
+    border: 1.5px solid #ef9a9a;
+    border-radius: 10px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.input-group input:focus {
+    border-color: var(--primary-red);
+    box-shadow: 0 0 8px rgba(211, 47, 47, 0.2);
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, var(--primary-red), var(--dark-red));
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 4px 15px rgba(211, 47, 47, 0.3);
+}
+
+.btn-primary:hover {
+    opacity: 0.9;
+    letter-spacing: 1px;
+}
+
+.donor-grid {
+    max-height: 400px;
+    overflow-y: auto;
+}

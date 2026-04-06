@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rakt-Setu | Saving Lives</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-overlay"></div>
+    
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-droplet"></i>
+            <h1>RAKT-SETU</h1>
+        </div>
+        <p>Blood. Bridge. Life.</p>
+    </header>
+
+    <main class="container">
+        <section class="glass-card">
+            <div class="card-header">
+                <i class="fa-solid fa-user-plus"></i>
+                <h2>Donor Registration</h2>
+            </div>
+            <form id="donorForm">
+                <div class="input-group">
+                    <input type="text" id="name" placeholder="Full Name" required>
+                </div>
+                <div class="input-group">
+                    <input type="email" id="email" placeholder="Email Address" required>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="phone" placeholder="Phone Number" required>
+                </div>
+                <div class="input-group">
+                    <select id="bloodGroup">
+                        <option value="" disabled selected>Select Blood Group</option>
+                        <option value="A+">A+</option>
+                        <option value="A-">A-</option>
+                        <option value="B+">B+</option>
+                        <option value="B-">B-</option>
+                        <option value="O+">O+</option>
+                        <option value="O-">O-</option>
+                        <option value="AB+">AB+</option>
+                        <option value="AB-">AB-</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary">Register as Hero</button>
+            </form>
+        </section>
+
+        <section class="glass-card">
+            <div class="card-header">
+                <i class="fa-solid fa-magnifying-glass-location"></i>
+                <h2>Live Donor List</h2>
+            </div>
+            <div id="donorsDisplay" class="donor-grid">
+                <div class="loader">Loading donors...</div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
